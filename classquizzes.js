@@ -389,7 +389,7 @@ var CLASSQUIZZES = [
           "none of these",
         ],
         [1],
-        "Industrial control systems in the Natanz centrifuge facility (as discussed in the Stuxnet documentary shown in class) control equipment via Programmable Logic Controllers (PLCs). (Graded quiz marked ii with a checkmark.)",
+        "In the documentary Zero Days (about Stuxnet and the Natanz uranium enrichment facility), the industrial control computers were directly connected to Siemens Programmable Logic Controllers (PLCs) that regulated centrifuge rotor speeds. (Graded quiz marked ii with a checkmark.)",
       ],
       [
         "If in a computer system the total size of virtual memory is 8 GB and the page size is 2 KB, how many virtual pages will there be in the system?",
