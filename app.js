@@ -34,19 +34,23 @@ const TB = (d) =>
   '<table class="dt">' +
   d
     .split("|")
-    .map(
-      (r, i) =>
+    .map((r, i) => {
+      const tag = i ? "td" : "th";
+      return (
         "<tr>" +
         r
           .split(",")
-          .map((c) =>
-            i
-              ? "<td>" + esc(c).replace(/\{c\}/g, ",") + "</td>"
-              : "<th>" + esc(c).replace(/\{c\}/g, ",") + "</th>",
-          )
+          .map((c) => {
+            const m = c.match(/^(.*?)\{(\d+)\}$/),
+              raw = m ? m[1] : c,
+              span = m ? ' colspan="' + m[2] + '"' : "",
+              txt = raw.trim() === "!" ? "" : esc(raw).replace(/\{c\}/g, ",");
+            return `<${tag}${span}>${txt}</${tag}>`;
+          })
           .join("") +
-        "</tr>",
-    )
+        "</tr>"
+      );
+    })
     .join("") +
   "</table>";
 const GC = [
