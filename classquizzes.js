@@ -582,37 +582,22 @@ var CLASSQUIZZES = [
     title: "Class Quiz 7",
     qs: [
       [
-        "The following resource allocation graph (unlabeled resource boxes with instance dots):\n" +
-        "• Top box (2 instances): -> P2, -> P1, <- P4\n" +
-        "• Bottom-left box (2 instances): -> P1, <-> P1\n" +
-        "• Bottom-right box (3 instances): -> P4, <- P1",
-        [
-          "does have a deadlock",
-          "does not have a deadlock",
-        ],
+        "The following resource allocation graph\n{{D:420:300|C:46:83:33:P2:n|B:183.5:30:57:44::n|C:363:116:33:P4:n|C:82:196:33:P1:n|B:296.5:221:57:44::n|B:162.5:237:57:44::n|K:199:52|K:225:52|K:309:243|K:325:243|K:344:243|K:175:259|K:204:259|A:199:52:78.3:76.4|A:225:52:105.3:172.6|A:332.6:103.1:240.5:64.1|A:114.4:202.3:296.5:237.5|A:325:243:353.5:147.6|A:175:259:109.3:214.5}}",
+        ["does have a deadlock", "does not have a deadlock"],
         [1],
-        "Even with cycles in the graph, processes can finish and release instances because multiple resource instances are available. Your graded quiz (8/9) marked 'does not have a deadlock' correct.",
+        "P4 waits for an instance of the top resource, but both of its instances are held (by P2 and P1). P1 waits for an instance of the right resource, which has three instances: one is held by P4 and two are free, so P1's request can be granted. P1 can then finish and release what it holds, which lets the others finish. There is a cycle (P1 → right resource → P4 → top resource → P1), but with several instances per resource type a cycle does not necessarily mean deadlock. Your graded quiz marked this answer correct.",
       ],
       [
-        "The following resource allocation graph (resources R1, R2, R3):\n" +
-        "• R1: -> P2, -> P1, <- P4\n" +
-        "• R3: -> P1, <- P1\n" +
-        "• R2: -> P4, <- P1",
-        [
-          "does have a deadlock",
-          "does not have a deadlock",
-        ],
+        "The following resource allocation graph\n{{D:420:300|C:46:87:33:P2:n|B:182.5:33:57:44:R1:n|C:361:118:33:P4:n|C:82:196:33:P1:n|B:294.5:224:57:44:R2:n|B:160.5:238:57:44:R3:n|A:78.4:80.7:182.5:60.5|A:190.9:77:104.3:171.7|A:330.6:105.2:239.5:67|A:114.3:202.7:294.5:240.1|A:329.5:224:351.6:149.6|A:160.5:243:110.3:212.9}}",
+        ["does have a deadlock", "does not have a deadlock"],
         [0],
-        "Processes and resources form a circular wait / deadlock state in this graph. Your graded quiz (8/9) marked 'does have a deadlock' correct.",
+        "Every resource has a single instance. P1 holds R1 and R3 and requests R2; R2 is held by P4; P4 requests R1, which is held by P1. The cycle P1 → R2 → P4 → R1 → P1 with single instances means deadlock (P2, waiting for R1, is stuck as well). Your graded quiz marked this answer correct.",
       ],
       [
-        "The statement that “If a resource allocation graph contains circular wait then hold-and-wait condition is automatically true for that graph” is",
-        [
-          "True",
-          "False",
-        ],
+        'The statement that "If a resource allocation graph contains circular wait then hold-and-wait condition is automatically true for that graph." is',
+        ["True", "False"],
         [0],
-        "A circular wait means processes are waiting in a cycle while holding resources, so hold-and-wait holds. Your graded quiz (8/9) marked 'True' correct.",
+        "In a circular wait every process in the cycle holds a resource that the next process needs while it waits for a resource held by another process, so each of them is holding one resource and waiting for another: hold and wait is true. The converse is not true (hold and wait does not imply circular wait). Your graded quiz marked this answer correct.",
       ],
       [
         "If an OS wants to control how the processes can request resources, then the OS should explore",
@@ -623,7 +608,7 @@ var CLASSQUIZZES = [
           "deadlock recovery strategies",
         ],
         [0],
-        "Deadlock prevention constrains how requests are made so at least one deadlock condition cannot occur. Your graded quiz (8/9) marked 'deadlock prevention strategies' correct.",
+        "Prevention ensures that at least one of the necessary conditions can never exist, which controls how processes may request resources. Avoidance instead decides dynamically whether to grant each request (it controls allocation), and detection and recovery deal with deadlocks that have already happened. Your graded quiz marked this answer correct.",
       ],
       [
         "If an OS does not want to prevent or avoid deadlock but address them when and if they occur, then the OS should explore",
@@ -633,68 +618,32 @@ var CLASSQUIZZES = [
           "deadlock detection strategies",
           "deadlock recovery strategies",
         ],
-        [2, 3],
-        "Allowing deadlocks to happen and handling them when they occur involves deadlock detection and deadlock recovery. Your graded quiz (8/9) had -1 on this item.",
+        [2],
+        "Detection is the strategy needed when no attempt is made to prevent or avoid deadlock: the system periodically runs an algorithm to find out whether a deadlock exists. Recovery is what happens after a deadlock has been detected, so the choice here is detection. Your graded quiz marked a different answer wrong; the correct set here is worked out from the lecture slides. Lower confidence: check this against your notes or ask your professor.",
       ],
       [
-        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the current Available vector look like?\n" +
-        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
-        "P0      | 3  0  1          | 3  5  1\n" +
-        "P1      | 4  2  2          | 5  4  2\n" +
-        "P2      | 4  5  0          | 7  6  0\n" +
-        "P3      | 0  1  0          | 4  1  8",
-        [
-          "[2 4 5]",
-          "[11 8 3]",
-          "[3 6 10]",
-          "none of the above",
-        ],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the current Available vector look like?\n{{T:!,Allocation{3},Max{3}|!,R1,R2,R3,R1,R2,R3|P0,3,0,1,3,5,1|P1,4,2,2,5,4,2|P2,4,5,0,7,6,0|P3,0,1,0,4,1,8}}",
+        ["[2 4 5]", "[11 8 3]", "[3 6 10]", "none of the above"],
         [0],
-        "Total allocated = [11 8 3]. Subtracting from total instances [13 12 8] gives Available = [2 4 5]. Your graded quiz (8/9) marked '[2 4 5]' correct.",
+        "Full answer in tables:\n{{T:Resource,Total instances,Sum of the Allocation column,Available = Total - Sum|R1,13,3+4+4+0 = 11,13-11 = 2|R2,12,0+2+5+1 = 8,12-8 = 4|R3,8,1+2+0+0 = 3,8-3 = 5}}\nSteps:\nAvailable = total instances - the sum of each Allocation column: R1 = 13 - 11 = 2, R2 = 12 - 8 = 4, R3 = 8 - 3 = 5, so Available = [2 4 5]. [11 8 3] is the sum of the Allocation columns, not what is left. Your graded quiz marked this answer correct.",
       ],
       [
-        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the Need vector look like for process P1?\n" +
-        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
-        "P0      | 3  0  1          | 3  5  1\n" +
-        "P1      | 4  2  2          | 5  4  2\n" +
-        "P2      | 4  5  0          | 7  6  0\n" +
-        "P3      | 0  1  0          | 4  1  8",
-        [
-          "[1 2 0]",
-          "[1 2 2]",
-          "[1 0 2]",
-          "none of the above",
-        ],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the Need vector look like for process P1?\n{{T:!,Allocation{3},Max{3}|!,R1,R2,R3,R1,R2,R3|P0,3,0,1,3,5,1|P1,4,2,2,5,4,2|P2,4,5,0,7,6,0|P3,0,1,0,4,1,8}}",
+        ["[1 2 0]", "[1 2 2]", "[1 0 2]", "none of the above"],
         [0],
-        "Need = Max - Allocation. For P1: [5 4 2] - [4 2 2] = [1 2 0]. Your graded quiz (8/9) marked '[1 2 0]' correct.",
+        "Full answer in tables:\n{{T:Process P1,R1,R2,R3|Max,5,4,2|Allocation,4,2,2|Need = Max - Allocation,5-4 = 1,4-2 = 2,2-2 = 0}}\nSteps:\nNeed = Max - Allocation for P1: (5-4, 4-2, 2-2) = [1 2 0]. Your graded quiz marked this answer correct.",
       ],
       [
-        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (2, 1, 1) by process P2 be granted?\n" +
-        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
-        "P0      | 3  0  1          | 3  5  1\n" +
-        "P1      | 4  2  2          | 5  4  2\n" +
-        "P2      | 4  5  0          | 7  6  0\n" +
-        "P3      | 0  1  0          | 4  1  8",
-        [
-          "yes",
-          "no",
-        ],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (2, 1, 1) by process P2 be granted?\n{{T:!,Allocation{3},Max{3}|!,R1,R2,R3,R1,R2,R3|P0,3,0,1,3,5,1|P1,4,2,2,5,4,2|P2,4,5,0,7,6,0|P3,0,1,0,4,1,8}}",
+        ["yes", "no"],
         [1],
-        "P2's Need is [7 6 0] - [4 5 0] = [3 1 0], so requesting 1 instance of R3 exceeds P2's remaining need for R3. Your graded quiz (8/9) marked 'no' correct.",
+        "Full answer in tables:\n{{T:Check,Values,Result|Need of P2 = Max - Allocation,(7-4 6-5 0-0) = (3 1 0),-|Request <= Need,(2 1 1) <= (3 1 0),False: R3 asks for 1 but P2 needs 0 more}}\nSteps:\nP2's Need is Max - Allocation = (7-4, 6-5, 0-0) = (3 1 0). The request (2 1 1) asks for 1 instance of R3, but P2 needs 0 more of R3, so the request exceeds its maximum claim and cannot be granted, even though (2 1 1) <= Available (2 4 5). Your graded quiz marked this answer correct.",
       ],
       [
-        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (1, 0, 3) by process P3 be granted?\n" +
-        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
-        "P0      | 3  0  1          | 3  5  1\n" +
-        "P1      | 4  2  2          | 5  4  2\n" +
-        "P2      | 4  5  0          | 7  6  0\n" +
-        "P3      | 0  1  0          | 4  1  8",
-        [
-          "yes",
-          "no",
-        ],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (4, 0, 3) by process P3 be granted?\n{{T:!,Allocation{3},Max{3}|!,R1,R2,R3,R1,R2,R3|P0,3,0,1,3,5,1|P1,4,2,2,5,4,2|P2,4,5,0,7,6,0|P3,0,1,0,4,1,8}}",
+        ["yes", "no"],
         [1],
-        "Granting the request leaves the system in an unsafe state with no safe completion sequence for all processes. Your graded quiz (8/9) marked 'no' correct.",
+        "Full answer in tables:\n{{T:Check,Values,Result|Need of P3 = Max - Allocation,(4-0 1-1 8-0) = (4 0 8),-|Request <= Need,(4 0 3) <= (4 0 8),True|Request <= Available,(4 0 3) <= (2 4 5),False: 4 > 2 in R1}}\nSteps:\nP3's Need is (4-0, 1-1, 8-0) = (4 0 8), so the request (4 0 3) is within its maximum claim. But Available is (2 4 5) and the request wants 4 instances of R1 while only 2 are available, so P3 must wait; the request cannot be granted. Your graded quiz marked this answer correct.",
       ],
     ],
   },
