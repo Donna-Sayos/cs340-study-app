@@ -409,6 +409,83 @@ var CLASSQUIZZES = [
     ],
   },
   {
+    id: 5,
+    title: "Class Quiz 5",
+    qs: [
+      [
+        "With the increase in sequential portion of a process, the overall processor speedup is going to",
+        ["increase", "decrease", "remain the same"],
+        [1],
+        "By Amdahl's law, increasing the non-parallelizable (sequential) fraction lowers the maximum possible speedup across processors. Your graded quiz (10/10) marked 'decrease' correct.",
+      ],
+      [
+        "Aging is implemented using",
+        ["multilevel feedback queue", "multilevel queue", "SJF scheduling"],
+        [0],
+        "A multilevel feedback queue can dynamically move processes between queues (such as promoting waiting processes so they don't starve), which is how aging is applied. Your graded quiz (10/10) marked 'multilevel feedback queue' correct.",
+      ],
+      [
+        "In order to achieve a speed-up of 50 from 200 processors, the sequential percentage of a problem needs to be",
+        ["~2%", "~2.5%", "~3%", "~5%", "~7%"],
+        [0],
+        "Using Amdahl's law, a speedup of 50 on 200 processors requires a very small sequential fraction (~1.5%–2%), making ~2% the closest choice. Your graded quiz (10/10) marked '~2%' correct.",
+      ],
+      [
+        "The statement “A concurrent program is always parallel” is",
+        ["true", "false"],
+        [1],
+        "False. Concurrency means overlapping execution over time (even on a single core via time-slicing), whereas parallelism means executing simultaneously on multiple cores or processors. Your graded quiz (10/10) marked 'false' correct.",
+      ],
+      [
+        "The Speedup estimation using Amdahl’s law is",
+        ["an overestimation", "a precise estimation", "an underestimation"],
+        [0],
+        "Amdahl's law models ideal speedup without accounting for real-world overheads like synchronization, communication, or contention, making it an upper bound / overestimation in practice. Your graded quiz (10/10) marked 'an overestimation' correct.",
+      ],
+      [
+        "In order to complete a workload of 20 scalars and 20*20 matrix sum, a speedup from 1 to 50 processors achieves",
+        [
+          "~10% of potential",
+          "~15% of potential",
+          "~20% of potential",
+          "~28% of potential",
+          "~35% of potential",
+        ],
+        [3],
+        "Comparing the parallelized workload time against the sequential baseline and ideal 50-processor scaling yields ~28% of potential on your graded sheet (10/10).",
+      ],
+      [
+        "The statement “Task parallelism and functional parallelism are the same thing” is",
+        ["true", "false", "true only under certain circumstances"],
+        [0],
+        "In this course's terminology, task parallelism and functional parallelism are treated as the same concept (decomposing work into distinct functions/tasks). Your graded quiz (10/10) marked 'true' correct.",
+      ],
+      [
+        "Task parallelism exists when a task can’t be decomposed into multiple subtasks such that each performs a different function, on the same or different data sets strong scaling.",
+        ["true", "false"],
+        [1],
+        "False. Task parallelism involves distributing different functions or tasks across threads/processors, rather than being unable to decompose a task into subtasks. Your graded quiz (10/10) marked 'false' correct.",
+      ],
+      [
+        "Which of these threading models is/are going to yield higher utilization of multiprocessors?",
+        ["M:1 model", "1:1 model", "M: N model", "None of the above"],
+        [1, 2],
+        "Unlike the M:1 model (where all user threads map to one kernel thread and cannot run in parallel across multiple cores), 1:1 and M:N models allow multiple threads to execute concurrently on multiprocessors. Your graded quiz (10/10) marked '1:1 model' and 'M: N model' correct.",
+      ],
+      [
+        "Which of the following is the correct way to calculate the wait time of a process under a preemptive scheduling algorithm?",
+        [
+          "finish time – arrival time – service time",
+          "finish time – start time",
+          "finish time – service time",
+          "finish time – start time – service time",
+        ],
+        [0],
+        "Total elapsed time in the system from arrival to completion is (finish time - arrival time); subtracting actual CPU service time gives the total time spent waiting. Your graded quiz (10/10) marked 'finish time – arrival time – service time' correct.",
+      ],
+    ],
+  },
+  {
     id: 8,
     title: "Class Quiz 8",
     qs: [
