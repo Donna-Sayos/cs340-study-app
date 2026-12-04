@@ -582,79 +582,40 @@ var CLASSQUIZZES = [
     title: "Class Quiz 7",
     qs: [
       [
-        "1. The following resource allocation graph:<br/><br/>" +
-          "          +---------+<br/>" +
-          "          |  •   •  |<br/>" +
-          "          +---------+<br/>" +
-          "         /    ^    \\<br/>" +
-          "        /     |     \\<br/>" +
-          "       v      |      \\<br/>" +
-          "     (P2)     |      (P4)<br/>" +
-          "              |       ^<br/>" +
-          "              |       |<br/>" +
-          "       +------+       |<br/>" +
-          "       |              |<br/>" +
-          "       v              |<br/>" +
-          "     (P1)             |<br/>" +
-          "     /  ^             |<br/>" +
-          "    /   |             |<br/>" +
-          "   v    |             |<br/>" +
-          "  |     |             |<br/>" +
-          "  |     +-----+       |<br/>" +
-          "  |           |       |<br/>" +
-          "  |     +-----+---+   |<br/>" +
-          "  |     |  •   •  |   |<br/>" +
-          "  |     +---------+   |<br/>" +
-          "  |                   |<br/>" +
-          "  +-----> +---------+-+<br/>" +
-          "          | •  •  • |<br/>" +
-          "          +---------+<br/><br/>" +
-          "<img src='image_121.png' alt='Quiz 7 Diagram 1' style='max-width:100%; height:auto;'/>",
-        ["does have a deadlock", "does not have a deadlock"],
+        "The following resource allocation graph (unlabeled resource boxes with instance dots):\n" +
+        "• Top box (2 instances): -> P2, -> P1, <- P4\n" +
+        "• Bottom-left box (2 instances): -> P1, <-> P1\n" +
+        "• Bottom-right box (3 instances): -> P4, <- P1",
+        [
+          "does have a deadlock",
+          "does not have a deadlock",
+        ],
         [1],
-        "This resource allocation graph has cycles, but not all processes are deadlocked because there are multiple instances available and resource release paths. Your graded sheet (8/9) has b ('does not have a deadlock') marked with a checkmark.",
+        "Even with cycles in the graph, processes can finish and release instances because multiple resource instances are available. Your graded quiz (8/9) marked 'does not have a deadlock' correct.",
       ],
       [
-        "2. The following resource allocation graph:<br/><br/>" +
-          "            +-----+<br/>" +
-          "            | R1  |<br/>" +
-          "            +-----+<br/>" +
-          "           /   ^   \\<br/>" +
-          "          /    |    \\<br/>" +
-          "         v     |     \\<br/>" +
-          "       (P2)    |     (P4)<br/>" +
-          "               |      ^<br/>" +
-          "               |      |<br/>" +
-          "        +------+      |<br/>" +
-          "        |             |<br/>" +
-          "        v             |<br/>" +
-          "      (P1)            |<br/>" +
-          "      /  ^            |<br/>" +
-          "     /   |            |<br/>" +
-          "    v    |            |<br/>" +
-          "   |     |            |<br/>" +
-          "   |     +-----+      |<br/>" +
-          "   |           |      |<br/>" +
-          "   |     +-----+--+   |<br/>" +
-          "   |     |  R3    |   |<br/>" +
-          "   |     +--------+   |<br/>" +
-          "   |                  |<br/>" +
-          "   +-----> +-----+----+<br/>" +
-          "           | R2  |<br/>" +
-          "           +-----+<br/><br/>" +
-          "<img src='image_121.png' alt='Quiz 7 Diagram 2' style='max-width:100%; height:auto;'/>",
-        ["does have a deadlock", "does not have a deadlock"],
+        "The following resource allocation graph (resources R1, R2, R3):\n" +
+        "• R1: -> P2, -> P1, <- P4\n" +
+        "• R3: -> P1, <- P1\n" +
+        "• R2: -> P4, <- P1",
+        [
+          "does have a deadlock",
+          "does not have a deadlock",
+        ],
         [0],
-        "This resource allocation graph represents a classic circular wait deadlock involving R1, R2, R3, P1, and P4. Your graded sheet (8/9) has a ('does have a deadlock') marked with a checkmark.",
+        "Processes and resources form a circular wait / deadlock state in this graph. Your graded quiz (8/9) marked 'does have a deadlock' correct.",
       ],
       [
-        "3. The statement “If a resource allocation graph contains circular wait then hold-and-wait condition is automatically true for that graph” is",
-        ["True", "False"],
+        "The statement that “If a resource allocation graph contains circular wait then hold-and-wait condition is automatically true for that graph” is",
+        [
+          "True",
+          "False",
+        ],
         [0],
-        "True. Circular wait is a cycle of waiting where every process in the chain is holding resources while waiting for another; therefore, the hold-and-wait condition is satisfied. Your graded sheet (8/9) has a ('True') marked with a checkmark.",
+        "A circular wait means processes are waiting in a cycle while holding resources, so hold-and-wait holds. Your graded quiz (8/9) marked 'True' correct.",
       ],
       [
-        "4. If an OS wants to control how the processes can request resources, then the OS should explore",
+        "If an OS wants to control how the processes can request resources, then the OS should explore",
         [
           "deadlock prevention strategies",
           "deadlock avoidance strategies",
@@ -662,10 +623,10 @@ var CLASSQUIZZES = [
           "deadlock recovery strategies",
         ],
         [0],
-        "Deadlock prevention restricts how processes can request resources by ensuring at least one necessary condition (like hold-and-wait) is impossible. Your graded sheet (8/9) has a ('deadlock prevention strategies') marked with a checkmark.",
+        "Deadlock prevention constrains how requests are made so at least one deadlock condition cannot occur. Your graded quiz (8/9) marked 'deadlock prevention strategies' correct.",
       ],
       [
-        "5. If an OS does not want to prevent or avoid deadlock but address them when and if they occur, then the OS should explore",
+        "If an OS does not want to prevent or avoid deadlock but address them when and if they occur, then the OS should explore",
         [
           "deadlock prevention strategies",
           "deadlock avoidance strategies",
@@ -673,58 +634,67 @@ var CLASSQUIZZES = [
           "deadlock recovery strategies",
         ],
         [2, 3],
-        "If you let deadlocks happen first and fix them afterward, you need deadlock detection to identify when they occur, followed by deadlock recovery to break them. Your graded sheet had -1 on this question, likely marking both or whichever the grader preferred. Detecting and Recovering are the standard answers.",
+        "Allowing deadlocks to happen and handling them when they occur involves deadlock detection and deadlock recovery. Your graded quiz (8/9) had -1 on this item.",
       ],
       [
-        "6. Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the current Available vector look like?<br/><br/>" +
-          " Allocation     Max<br/>" +
-          " R1 R2 R3      R1 R2 R3<br/>" +
-          " P0  3  0  1       3  5  1<br/>" +
-          " P1  4  2  2       5  4  2<br/>" +
-          " P2  4  5  0       7  6  0<br/>" +
-          " P3  0  1  0       4  1  8<br/>" +
-          "<img src='image_120.png' alt='Quiz 7 Tables' style='max-width:100%; height:auto;'/>",
-        ["[2 4 5]", "[11 8 3]", "[3 6 10]", "none of the above"],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the current Available vector look like?\n" +
+        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
+        "P0      | 3  0  1          | 3  5  1\n" +
+        "P1      | 4  2  2          | 5  4  2\n" +
+        "P2      | 4  5  0          | 7  6  0\n" +
+        "P3      | 0  1  0          | 4  1  8",
+        [
+          "[2 4 5]",
+          "[11 8 3]",
+          "[3 6 10]",
+          "none of the above",
+        ],
         [0],
-        "Sum of allocated R1 = 3+4+4+0 = 11, Available R1 = 13-11 = 2.\nSum of allocated R2 = 0+2+5+1 = 8, Available R2 = 12-8 = 4.\nSum of allocated R3 = 1+2+0+0 = 3, Available R3 = 8-3 = 5.\nThis gives [2 4 5]. Your graded sheet (8/9) has a ('[2 4 5]') marked with a checkmark.",
+        "Total allocated = [11 8 3]. Subtracting from total instances [13 12 8] gives Available = [2 4 5]. Your graded quiz (8/9) marked '[2 4 5]' correct.",
       ],
       [
-        "7. Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the Need vector look like for process P1?<br/><br/>" +
-          " Allocation     Max<br/>" +
-          " R1 R2 R3      R1 R2 R3<br/>" +
-          " P0  3  0  1       3  5  1<br/>" +
-          " P1  4  2  2       5  4  2<br/>" +
-          " P2  4  5  0       7  6  0<br/>" +
-          " P3  0  1  0       4  1  8<br/>" +
-          "<img src='image_119.png' alt='Quiz 7 Need Tables' style='max-width:100%; height:auto;'/>",
-        ["[1 2 0]", "[1 2 2]", "[1 0 2]", "none of the above"],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. How does the Need vector look like for process P1?\n" +
+        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
+        "P0      | 3  0  1          | 3  5  1\n" +
+        "P1      | 4  2  2          | 5  4  2\n" +
+        "P2      | 4  5  0          | 7  6  0\n" +
+        "P3      | 0  1  0          | 4  1  8",
+        [
+          "[1 2 0]",
+          "[1 2 2]",
+          "[1 0 2]",
+          "none of the above",
+        ],
         [0],
-        "Need = Max - Allocation. For P1: R1 = 5 - 4 = 1; R2 = 4 - 2 = 2; R3 = 2 - 2 = 0. Thus, the Need vector is [1 2 0]. Your graded sheet (8/9) has a ('[1 2 0]') marked with a checkmark.",
+        "Need = Max - Allocation. For P1: [5 4 2] - [4 2 2] = [1 2 0]. Your graded quiz (8/9) marked '[1 2 0]' correct.",
       ],
       [
-        "8. Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (2, 1, 1) by process P2 be granted?<br/><br/>" +
-          " Allocation     Max<br/>" +
-          " R1 R2 R3      R1 R2 R3<br/>" +
-          " P0  3  0  1       3  5  1<br/>" +
-          " P1  4  2  2       5  4  2<br/>" +
-          " P2  4  5  0       7  6  0<br/>" +
-          " P3  0  1  0       4  1  8<br/>" +
-          "<img src='image_119.png' alt='Quiz 8 Banker Tables' style='max-width:100%; height:auto;'/>",
-        ["yes", "no"],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (2, 1, 1) by process P2 be granted?\n" +
+        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
+        "P0      | 3  0  1          | 3  5  1\n" +
+        "P1      | 4  2  2          | 5  4  2\n" +
+        "P2      | 4  5  0          | 7  6  0\n" +
+        "P3      | 0  1  0          | 4  1  8",
+        [
+          "yes",
+          "no",
+        ],
         [1],
-        "Available is [2 4 5]. A request of (2, 1, 1) by P2 exceeds P2's claim need for R3 (Need for P2 is Max[7, 6, 0] - Alloc[4, 5, 0] = [3, 1, 0]). Requesting 1 instance of R3 when they only need 0 triggers a safety/rule violation. Your graded sheet (8/9) has b ('no') marked with a checkmark.",
+        "P2's Need is [7 6 0] - [4 5 0] = [3 1 0], so requesting 1 instance of R3 exceeds P2's remaining need for R3. Your graded quiz (8/9) marked 'no' correct.",
       ],
       [
-        "9. Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (1, 0, 3) by process P3 be granted?<br/><br/>" +
-          " Allocation     Max<br/>" +
-          " R1 R2 R3      R1 R2 R3<br/>" +
-          " P0  3  0  1       3  5  1<br/>" +
-          " P1  4  2  2       5  4  2<br/>" +
-          " P2  4  5  0       7  6  0<br/>" +
-          " P3  0  1  0       4  1  8",
-        ["yes", "no"],
+        "Consider the following resource allocation state. Imagine the total available instances for R1 is 13, for R2 is 12, and for R3 is 8. Should a resource request of (1, 0, 3) by process P3 be granted?\n" +
+        "Process | Alloc (R1 R2 R3) | Max (R1 R2 R3)\n" +
+        "P0      | 3  0  1          | 3  5  1\n" +
+        "P1      | 4  2  2          | 5  4  2\n" +
+        "P2      | 4  5  0          | 7  6  0\n" +
+        "P3      | 0  1  0          | 4  1  8",
+        [
+          "yes",
+          "no",
+        ],
         [1],
-        "Available is [2 4 5]. P3 requests (1, 0, 3) which is <= Available [2 4 5] and <= Need [4, 0, 8]. However, allocating these resources would leave the system in an unsafe state (no valid execution sequence remains), meaning a future deadlock might be unavoidable. Your graded sheet (8/9) has b ('no') marked with a checkmark.",
+        "Granting the request leaves the system in an unsafe state with no safe completion sequence for all processes. Your graded quiz (8/9) marked 'no' correct.",
       ],
     ],
   },
