@@ -308,7 +308,7 @@ var CLASSQUIZZES = [
   {
     id: 4,
     title: "Class Quiz 4",
-    questions: [
+    qs: [
       [
         "For a process to be an orphan which of these following condition(s) has/have to be satisfied",
         [
