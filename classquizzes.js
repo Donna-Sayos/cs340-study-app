@@ -486,6 +486,98 @@ var CLASSQUIZZES = [
     ],
   },
   {
+    id: 6,
+    title: "Class Quiz 6",
+    qs: [
+      [
+        "Bounded waiting is not guaranteed for which of the following critical section solution techniques?",
+        [
+          "mutex locks",
+          "compare-and-swap instructions",
+          "test-and-set instructions",
+          "Peterson’s algorithm with instruction re-ordering permitted",
+          "software solution with only flag[] arrays",
+        ],
+        [1, 2, 3, 4],
+        "Basic hardware atomic instructions (like test-and-set and compare-and-swap), naive flag[]-only software attempts, and Peterson's algorithm when instruction re-ordering is permitted do not inherently guarantee bounded waiting without extra care/mechanisms. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "Progress is not guaranteed for which of the following critical section solution techniques?",
+        [
+          "Peterson’s algorithm with instruction re-ordering not permitted",
+          "software solution with only turn variable",
+          "test-and-set instructions",
+          "compare-and-swap instructions",
+          "software solution with only flag[] arrays",
+        ],
+        [1, 4],
+        "A strict turn-only solution forces strict alternation and can block a process even when no other process is in its critical section; a flag[]-only solution can deadlock if both processes set their flags and wait. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "Imagine the following two threads and the order of their executions on a single processor. Select from the following statements the ones that can be said with full confidence from the information provided. Assume the value of turn is initialized to 1.\n\nT0:\n  while (true) {\n    while (turn != 0) {} /* entry section */\n    counter++;\n    turn = 1;           /* exit section */\n    print counter;\n  }\n\nT1:\n  while (true) {\n    while (turn != 1) {} /* entry section */\n    counter--;\n    turn = 0;           /* exit section */\n    i = 1;\n    while (i != 0) {\n      i++;\n    }\n  }\n\nOrder of execution:\nT0: eval (turn != 0)\nT1: eval (turn != 1)\nT1: counter--;\nT0: eval (turn != 0)\nT1: turn = 0\nT1: i=1\nT0: eval (turn != 0)\nT1: eval (i != 0)\nT0: counter++\nT0: turn = 1\nT1: i++\nT1: i++\nT0: print counter\nT0: eval (turn != 0)\nT1: i++",
+        [
+          "mutual exclusion is satisfied",
+          "progress is not satisfied",
+          "T0 was in its critical section first",
+          "T1 was in its critical section first",
+        ],
+        [0, 3],
+        "With turn = 1 initially, T1 passes its entry check first and enters its critical section (counter--) before T0 does (counter++). Mutual exclusion holds here because T1 finishes counter-- before T0 executes counter++. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "The statement “The following processes, i.e., P0 and P1, contain a race condition” is\n\nP0:\n  while (true) {\n    while (counter == BUFFER_SIZE) {};\n    buffer[in] = T[j];\n    in = (in + 1) % BUFFER_SIZE;\n    j++;\n    counter++;\n  }\n\nP1:\n  while (true) {\n    while (counter == 0) {};\n    S[i] = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    i++;\n    counter--;\n  }",
+        ["True", "False"],
+        [0],
+        "True. Both P0 and P1 concurrently read and modify the shared variable counter (counter++ and counter--), which at the machine level is not atomic and can cause a race condition without synchronization. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "The statement that “Synchronization among threads is only an issue for multi-processor or multi-core systems. For single systems, thread synchronization is by default guaranteed.” is",
+        ["True", "False"],
+        [1],
+        "False. Even on a single processor/core, threads share an address space and can be preempted or interleaved at arbitrary points, so race conditions and synchronization issues still occur. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "Imagine the following two processes and the order of their executions. Select from the following statements the ones that can be said with full confidence from the information provided. Assume the value of turn is initialized to 0 and the elements of flag[] were false to start with.\n\nP0:\n  while (true) {\n    flag[0] = true;\n    turn = 1;\n    while (flag[1] == true && turn == 1) {}\n    /* critical section (CS) */\n    flag[0] = false;\n    /* remainder section (NCS) */\n  }\n\nP1:\n  while (true) {\n    flag[1] = true;\n    turn = 0;\n    while (flag[0] == true && turn == 0) {}\n    /* critical section (CS) */\n    flag[1] = false;\n    /* remainder section (NCS) */\n  }\n\nOrder of execution:\nP1: flag[1] = true;\nP1: turn = 0;\nP1: eval (flag[0] == true && turn == 0)\nP1: ....\nP1: ....\nP0: flag[0] = true;\nP0: turn = 1;\nP1: ....\nP1: flag[1] = false;\nP0: eval (flag[1] == true && turn == 1)\nP0: ....\nP0: flag[0] = false;",
+        [
+          "mutual exclusion is satisfied",
+          "progress is satisfied",
+          "bounded waiting is satisfied",
+          "both processes entered their critical sections",
+        ],
+        [0, 1, 3],
+        "Following the execution trace, P1 enters its CS first while flag[0] is still false, then exits and sets flag[1] = false; afterward P0's condition is false so P0 enters its CS and sets flag[0] = false. Both entered their CSs without overlapping, satisfying mutual exclusion and progress. On your graded sheet (9/10), this question had -1.",
+      ],
+      [
+        "The statement “Hardware instructions such as compare-and-swap are used as building blocks for other synchronization tools” is",
+        ["True", "False"],
+        [0],
+        "True. Atomic hardware instructions like compare-and-swap and test-and-set are commonly used to implement higher-level synchronization primitives such as mutex locks, semaphores, and atomic variables. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "Consider a process arriving at t = 14 ns with a service time of 5 ns. This process gets the CPU at t = 20 ns and eventually finishes at t = 25 ns. What is the wait time for the process?",
+        ["6 ns", "5 ns", "11 ns", "15 ns"],
+        [0],
+        "Wait time = turnaround time - service time = (finish time - arrival time) - service time = (25 - 14) - 5 = 11 - 5 = 6 ns. Your graded quiz (9/10) marked '6 ns' correct.",
+      ],
+      [
+        "A memory barrier is an instruction that can be inserted into code to enforce an ordering constraint on memory operations issued before and after the barrier instruction. Such a memory barrier affects:",
+        [
+          "only the processor",
+          "only the compiler",
+          "the processor or the compiler, depending on the type of memory barrier",
+        ],
+        [2],
+        "Memory barriers/fences can prevent both compiler instruction reordering and hardware/processor memory reordering depending on the barrier type/construct. Your graded quiz (9/10) marked this answer correct.",
+      ],
+      [
+        "The statement “An atomic variable provides atomic (uninterruptible) updates on basic data types such as integers and booleans” is",
+        ["True", "False"],
+        [0],
+        "True. Atomic variables provide uninterruptible, race-free read-modify-write operations on primitive/basic data types such as integers and booleans. Your graded quiz (9/10) marked this answer correct.",
+      ],
+    ],
+  },
+  {
     id: 8,
     title: "Class Quiz 8",
     qs: [
