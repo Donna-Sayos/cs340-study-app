@@ -306,6 +306,109 @@ var CLASSQUIZZES = [
     ],
   },
   {
+    id: 4,
+    title: "Class Quiz 4",
+    questions: [
+      [
+        "For a process to be an orphan which of these following condition(s) has/have to be satisfied",
+        [
+          "it has to be a child process",
+          "it has to be a parent process",
+          "it has to be terminated",
+          "its parent must terminate",
+          "its parent must not invoke wait() call",
+        ],
+        [0, 3],
+        "Per the process termination slides, a process must be a child process whose parent terminates (an orphan is a child whose parent has terminated, whereas a zombie is a terminated child whose parent has not invoked wait()). Your graded sheet (9/10) had a red mark across iv and v.",
+      ],
+      [
+        "For which of these reason(s) will two processes communicate with each other",
+        [
+          "when the processes modify the same data elements at the same time",
+          "when there are data dependencies between the processes",
+          "when the computation of one process does not impact the other process at all",
+          "when a bigger process is divided into non-independent sub-processes",
+        ],
+        [0, 1, 3],
+        "Cooperating processes affect or are affected by each other's execution—such as sharing/modifying data, having data dependencies, or decomposing work into cooperating sub-processes. Independent processes do not affect one another and do not require IPC.",
+      ],
+      [
+        "Which of the following is/are examples of independent processes within a Google Chrome browser",
+        [
+          "the browser process and a renderer process for a particular tab",
+          "two renderer processes for two tabs running two webpages",
+          "the browser process and a plug-in process for a particular type of plug-in",
+        ],
+        [1],
+        "Chrome typically creates separate renderer processes for different websites/tabs so that a bug, hang, or crash in one webpage does not bring down other tabs or the browser.",
+      ],
+      [
+        "The statement “Real-time CPU scheduling deals with interrupt latency and dispatch latency, but not event latency” is:",
+        ["True", "False"],
+        [1],
+        "False. Real-time scheduling must account for event latency as well as interrupt latency and dispatch latency so time-critical tasks respond within required deadlines.",
+      ],
+      [
+        "Which of the following is/are unique to a thread?",
+        [
+          "ID",
+          "register set",
+          "uninitialized data segment",
+          "heap space",
+          "stack",
+        ],
+        [0, 1, 4],
+        "Threads within the same process share the process's code, data segments (initialized and uninitialized), and heap, while each thread has its own thread ID, register set, and execution stack.",
+      ],
+      [
+        "The objective(s) of medium-term scheduling is/are",
+        [
+          "make sure there are as many processes as possible in the memory",
+          "make sure there are as few processes as possible in the memory",
+          "none of these",
+        ],
+        [2],
+        "Medium-term scheduling controls the degree of multiprogramming (too few leaves the CPU idle; too many degrades performance) and maintains a balanced mix of I/O-bound and compute-bound processes rather than maximizing or minimizing count blindly.",
+      ],
+      [
+        "Fairness (over long term) among threads can be better achieved in",
+        ["Coarse-grained MT", "Fine-grained MT", "Simultaneous MT"],
+        [1],
+        "Fine-grained multithreading switches between threads frequently (often every instruction/cycle), helping achieve better long-term fairness among threads compared to coarse-grained switching on long stalls.",
+      ],
+      [
+        "Which of these is/are possible objectives of CPU scheduling",
+        [
+          "maximize throughput",
+          "minimize process response time",
+          "maximize CPU utilization",
+          "minimize CPU utilization",
+          "maximize process turnaround time",
+          "increase fairness among processes",
+        ],
+        [0, 1, 2, 5],
+        "CPU scheduling aims to keep the CPU busy (maximize utilization and throughput), keep response and turnaround times low, and treat processes fairly.",
+      ],
+      [
+        "Medium-term scheduling decides which process",
+        [
+          "gets to be in the main memory",
+          "is sent to the CPU",
+          "is preempted from the CPU",
+          "should terminate first",
+        ],
+        [0],
+        "Medium-term scheduling determines which processes reside in main memory (swapping processes in and out), whereas short-term (CPU) scheduling picks which memory-resident process gets the CPU next.",
+      ],
+      [
+        "The statement “A concurrent program is always parallel” is",
+        ["true", "false"],
+        [1],
+        "False. Concurrency means computations can overlap in time (even on a single CPU core via time-slicing), whereas parallelism means executing simultaneously across multiple processors or cores.",
+      ],
+    ],
+  },
+  {
     id: 8,
     title: "Class Quiz 8",
     qs: [
