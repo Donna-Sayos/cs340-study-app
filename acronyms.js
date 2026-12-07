@@ -120,4 +120,12 @@ var AC = {
   DAC: "Discretionary Access Control",
   SIP: "System Integrity Protection",
   JVM: "Java Virtual Machine",
+  MITM: "man-in-the-middle",
+  DES: "Data Encryption Standard",
+  AES: "Advanced Encryption Standard",
+  NIST: "National Institute of Standards and Technology",
+  PRNG: "pseudo-random-number generator",
+  RSA: "Rivest-Shamir-Adleman",
+  MAC: "message-authentication code",
+  HMAC: "hash-based message-authentication code",
 };
