@@ -476,6 +476,22 @@ function midSubmit() {
     (w ? "<h2>Part II: worked answers</h2>" + w : "");
   scrollTo(0, 0);
 }
+const FG = typeof FINAL_GUIDE !== "undefined" ? FINAL_GUIDE : [];
+const FP = typeof FINAL_PRACTICE !== "undefined" ? FINAL_PRACTICE : null;
+const FTH = () =>
+  FG.length || FP
+    ? "<h2>Final Exam — Study Guide &amp; Practice</h2>" +
+      "<p>Study Guide (Lectures 14B–22 + Rapid Review) · 160 Topic Questions · 3 Mock Exams (40 pts each)</p>" +
+      "<p>" +
+      (FG.length
+        ? '<button onclick="openFinalGuide()">Open Study Guide</button> '
+        : "") +
+      (FP
+        ? '<button onclick="openFinalPractice(\'topics\')">Topic Bank (160)</button> ' +
+          '<button onclick="openFinalPractice(\'mocks\')">Mock Exams (1–3)</button>'
+        : "") +
+      "</p>"
+    : "";
 function home() {
   app.innerHTML =
     "<h1>Study Guide</h1>" +
@@ -490,7 +506,8 @@ function home() {
         `<label><input type="checkbox" class="ex" value="${l.n}" checked> ${esc(l.title)}</label>`,
     ).join("") +
     `<p><button onclick="selAll(true)">Select all</button><button onclick="selAll(false)">Clear</button><button onclick="exam()">Start exam (${EXAM_N} questions)</button></p>` +
-    MTH();
+    MTH() +
+    FTH();
 }
 const selAll = (v) =>
   document.querySelectorAll(".ex").forEach((c) => (c.checked = v));
@@ -589,3 +606,227 @@ document.addEventListener("keydown", (e) => {
     drawCard();
   }
 });
+
+function openFinalGuide() {
+  let selectedId = "all";
+  let query = "";
+  const collapsed = {};
+
+  function renderGuide() {
+    const intro = (FG[0] && FG[0].body) || "";
+    const matches = FG.filter((ch) => {
+      if (ch.id === "intro") return false;
+      if (selectedId !== "all" && ch.id !== selectedId) return false;
+      if (!query) return true;
+      return (
+        ch.title.toLowerCase().includes(query) ||
+        ch.body.toLowerCase().includes(query)
+      );
+    });
+
+    app.innerHTML =
+      '<button onclick="home()">Home</button>' +
+      "<h2>CSCI 34000 — Final Exam Study Guide</h2>" +
+      `<p>${esc(intro).replace(/\n/g, "<br>")}</p>` +
+      '<div class="q">' +
+      '<p><select id="fgSec">' +
+      '<option value="all">All Sections</option>' +
+      FG.filter((ch) => ch.id !== "intro")
+        .map(
+          (ch) =>
+            `<option value="${esc(ch.id)}"${ch.id === selectedId ? " selected" : ""}>${esc(ch.title)}</option>`,
+        )
+        .join("") +
+      "</select></p>" +
+      `<p><input type="text" id="fgSearch" value="${esc(query)}" placeholder="Filter by keyword (e.g., Peterson, Banker, TLB, MAC, RSA)..." style="width:100%;box-sizing:border-box"></p>` +
+      "</div>" +
+      (matches.length
+        ? matches
+            .map((ch) => {
+              const closed = !!collapsed[ch.id];
+              const bodyHtml = closed
+                ? ""
+                : ch.body
+                    .split(/\n{2,}/)
+                    .map((b) => b.trim())
+                    .filter(Boolean)
+                    .map((b) => `<p>${esc(b).replace(/\n/g, "<br>")}</p>`)
+                    .join("");
+              return (
+                `<div class="q">` +
+                `<div class="row"><b>${esc(ch.title)}</b><button data-tog="${esc(ch.id)}">${closed ? "Expand" : "Collapse"}</button></div>` +
+                bodyHtml +
+                `</div>`
+              );
+            })
+            .join("")
+        : '<div class="q">No study guide sections match that filter.</div>');
+
+    document.getElementById("fgSec").onchange = (e) => {
+      selectedId = e.target.value;
+      renderGuide();
+    };
+    const searchEl = document.getElementById("fgSearch");
+    searchEl.oninput = (e) => {
+      query = e.target.value.trim().toLowerCase();
+      const pos = e.target.selectionStart;
+      renderGuide();
+      const next = document.getElementById("fgSearch");
+      next.focus();
+      next.setSelectionRange(pos, pos);
+    };
+    document.querySelectorAll("[data-tog]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.getAttribute("data-tog");
+        collapsed[id] = !collapsed[id];
+        renderGuide();
+      };
+    });
+  }
+
+  renderGuide();
+  scrollTo(0, 0);
+}
+
+function openFinalPractice(initialMode) {
+  let mode = initialMode || "topics";
+  let topicIdx = 0;
+  let mockIdx = 0;
+  let revealed = {};
+  let mockPoints = {};
+
+  function renderPractice() {
+    let navHtml =
+      '<button onclick="home()">Home</button> ' +
+      `<button id="fpTopics"${mode === "topics" ? ' style="font-weight:bold"' : ""}>Topic Bank (160)</button> ` +
+      `<button id="fpMocks"${mode === "mocks" ? ' style="font-weight:bold"' : ""}>Mock Exams (1–3)</button> ` +
+      '<button id="fpReset">Reset Reveals &amp; Score</button>' +
+      "<h2>Final Exam Practice</h2>";
+
+    if (mode === "topics") {
+      navHtml +=
+        '<p><select id="fpTopicSel">' +
+        FP.topics
+          .map(
+            (t, i) =>
+              `<option value="${i}"${i === topicIdx ? " selected" : ""}>${esc(t.title)} (${t.qs.length} questions)</option>`,
+          )
+          .join("") +
+        "</select></p>";
+    } else {
+      navHtml +=
+        "<p>" +
+        FP.mocks
+          .map(
+            (m, i) =>
+              `<button data-mock="${i}"${i === mockIdx ? ' style="font-weight:bold"' : ""}>${esc(m.title)}</button>`,
+          )
+          .join(" ") +
+        "</p>";
+    }
+
+    let bodyHtml = "";
+    if (mode === "topics") {
+      const cur = FP.topics[topicIdx];
+      bodyHtml = cur.qs
+        .map((item) => {
+          const k = "t_" + item.n;
+          const open = !!revealed[k];
+          return (
+            `<div class="q">` +
+            `<p><b>Question ${item.n} · ${esc(cur.title)}</b></p>` +
+            `<p>${esc(item.q).replace(/\n/g, "<br>")}</p>` +
+            `<p><button data-rev="${k}">${open ? "Hide answer" : "Reveal answer"}</button></p>` +
+            (open
+              ? `<p><b>Answer:</b> ${esc(item.a).replace(/\n/g, "<br>")}</p>`
+              : "") +
+            `</div>`
+          );
+        })
+        .join("");
+    } else {
+      const cur = FP.mocks[mockIdx];
+      let earned = 0;
+      let totalPts = 0;
+      cur.qs.forEach((item) => {
+        totalPts += item.pts;
+        const mk = "m" + cur.id + "_" + item.n;
+        if (typeof mockPoints[mk] === "number") earned += mockPoints[mk];
+      });
+
+      bodyHtml =
+        `<p class="score">${esc(cur.title)} — ${esc(cur.meta)} | Self-Score: ${earned} / ${totalPts} pts</p>` +
+        cur.qs
+          .map((item) => {
+            const mk = "m" + cur.id + "_" + item.n;
+            const open = !!revealed[mk];
+            const step = item.pts >= 4 ? 2 : 1;
+            const ptsBtns = [];
+            for (let s = 0; s <= item.pts; s += step) {
+              ptsBtns.push(
+                `<button data-mk="${mk}" data-pts="${s}"${mockPoints[mk] === s ? ' style="font-weight:bold"' : ""}>${s} pt</button>`,
+              );
+            }
+            return (
+              `<div class="q">` +
+              `<p><b>Question ${item.n} (${item.pts} ${item.pts === 1 ? "pt" : "pts"})</b></p>` +
+              `<p>${esc(item.q).replace(/\n/g, "<br>")}</p>` +
+              `<p><button data-rev="${mk}">${open ? "Hide solution" : "Reveal solution"}</button></p>` +
+              (open
+                ? `<p><b>Solution:</b> ${esc(item.a).replace(/\n/g, "<br>")}</p>` +
+                  `<p>Credit earned: ${ptsBtns.join(" ")}</p>`
+                : "") +
+              `</div>`
+            );
+          })
+          .join("");
+    }
+
+    app.innerHTML = navHtml + bodyHtml;
+
+    document.getElementById("fpTopics").onclick = () => {
+      mode = "topics";
+      renderPractice();
+    };
+    document.getElementById("fpMocks").onclick = () => {
+      mode = "mocks";
+      renderPractice();
+    };
+    document.getElementById("fpReset").onclick = () => {
+      revealed = {};
+      mockPoints = {};
+      renderPractice();
+    };
+
+    const tSel = document.getElementById("fpTopicSel");
+    if (tSel) {
+      tSel.onchange = (e) => {
+        topicIdx = +e.target.value || 0;
+        renderPractice();
+      };
+    }
+    document.querySelectorAll("[data-mock]").forEach((b) => {
+      b.onclick = () => {
+        mockIdx = +b.getAttribute("data-mock");
+        renderPractice();
+      };
+    });
+    document.querySelectorAll("[data-rev]").forEach((b) => {
+      b.onclick = () => {
+        const k = b.getAttribute("data-rev");
+        revealed[k] = !revealed[k];
+        renderPractice();
+      };
+    });
+    document.querySelectorAll("[data-mk]").forEach((b) => {
+      b.onclick = () => {
+        const mk = b.getAttribute("data-mk");
+        mockPoints[mk] = +b.getAttribute("data-pts");
+        renderPractice();
+      };
+    });
+  }
+
+  renderPractice();
+  scrollTo(0, 0);
+}
