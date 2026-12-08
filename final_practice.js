@@ -1,4 +1,4 @@
-// Generated from CSCI340_Final_Practice.pdf (line-wrapped cleanly)
+// Generated from CSCI340_Final_Practice.pdf (cleanly wrapped & proofread)
 var FINAL_PRACTICE = {
   "intro": "160 topic-bank items (120 new, 40 old) plus three 40-point mock exams. Each mock has 30\npoints of new material and 10 of old material. Mock conceptual items deliberately revisit\nselected bank items; applied problems use new values. The old portion is based on Quizzes\n1–5, Exam 1 and HW2–4; older lecture decks and HW1 were not supplied. New topics use\nLectures 14B–22, Quizzes 6–8 and HW4–5. Questions are original adaptations; marked\nstudent answers are not treated as an answer key. Use binary memory units (KiB, MiB, GiB).\nAssume textbook sequential consistency for synchronization unless specified. For numerical\nexercises, show intermediate work. Answers are in a separate section; use each link and\nthen return.",
   "topics": [
@@ -7,12 +7,12 @@ var FINAL_PRACTICE = {
       "qs": [
         {
           "n": 1,
-          "q": "A shared counter starts at 8. T wo threads each read 8, increment locally and write 9. Is the result correct? Explain.",
+          "q": "A shared counter starts at 8. Two threads each read 8, increment locally and write 9. Is the result correct? Explain.",
           "a": "No. The expected result is 10; a lost update occurs because read-modify-write is not atomic."
         },
         {
           "n": 2,
-          "q": "The statement “Synchronization is unnecessary on a single-core processor” is: True; (b) False",
+          "q": "The statement “Synchronization is unnecessary on a single-core processor” is: (a) True; (b) False",
           "a": "False. Context switches can interleave operations on shared data."
         },
         {
@@ -32,17 +32,17 @@ var FINAL_PRACTICE = {
         },
         {
           "n": 6,
-          "q": "T wo processes obtain the same next_available_pid before either updates it. Identify the problem and a remedy.",
+          "q": "Two processes obtain the same next_available_pid before either updates it. Identify the problem and a remedy.",
           "a": "Race condition; protect the PID allocation operation with synchronization."
         },
         {
           "n": 7,
-          "q": "T wo threads each perform counter++ on a shared variable. Why is a single C statement insufficient to guarantee atomicity?",
+          "q": "Two threads each perform counter++ on a shared variable. Why is a single C statement insufficient to guarantee atomicity?",
           "a": "It may compile into separate load, increment and store operations."
         },
         {
           "n": 8,
-          "q": "The statement “Mutual exclusion alone implies bounded waiting” is: True; (b) False",
+          "q": "The statement “Mutual exclusion alone implies bounded waiting” is: (a) True; (b) False",
           "a": "False. A lock may prevent simultaneous entry while allowing starvation."
         },
         {
@@ -167,7 +167,7 @@ var FINAL_PRACTICE = {
         },
         {
           "n": 31,
-          "q": "Which properties are guaranteed by the basic test-and-set spinlock under textbook assumptions? Select all that apply. Mutual exclusion; (b) Progress; (c) Bounded waiting",
+          "q": "Which properties are guaranteed by the basic test-and-set spinlock under textbook assumptions? Select all that apply. (a) Mutual exclusion; (b) Progress; (c) Bounded waiting",
           "a": "(a), (b). Bounded waiting is not guaranteed because a contender can repeatedly lose the race for the lock."
         },
         {
@@ -192,7 +192,7 @@ var FINAL_PRACTICE = {
         },
         {
           "n": 36,
-          "q": "Which of the following are true of atomic variables? Select all that apply. Supported updates are indivisible; (b) Every sequence of operations on them is indivisible; (c) They can be built using CAS; (d) All ordinary C integers are atomic",
+          "q": "Which of the following are true of atomic variables? Select all that apply. (a) Supported updates are indivisible; (b) Every sequence of operations on them is indivisible; (c) They can be built using CAS; (d) All ordinary C integers are atomic",
           "a": "(a), (c). A sequence of atomic operations is not necessarily atomic, and ordinary C integers do not automatically provide atomic read-modify-write."
         },
         {
@@ -222,17 +222,17 @@ var FINAL_PRACTICE = {
       "qs": [
         {
           "n": 41,
-          "q": "Which are necessary conditions for deadlock? Select all that apply. Mutual exclusion; (b) Hold-and-wait; (c) No preemption; (d) Circular wait; (e) Bounded waiting",
+          "q": "Which are necessary conditions for deadlock? Select all that apply. (a) Mutual exclusion; (b) Hold-and-wait; (c) No preemption; (d) Circular wait; (e) Bounded waiting",
           "a": "(a), (b), (c), (d). Bounded waiting is a critical-section requirement, not a deadlock condition."
         },
         {
           "n": 42,
-          "q": "The statement “Hold-and-wait automatically implies circular wait” is: True; (b) False",
+          "q": "The statement “Hold-and-wait automatically implies circular wait” is: (a) True; (b) False",
           "a": "False. A process may wait for another that is not waiting."
         },
         {
           "n": 43,
-          "q": "The statement “Circular wait implies hold-and-wait in the standard model” is: True; (b) False",
+          "q": "The statement “Circular wait implies hold-and-wait in the standard model” is: (a) True; (b) False",
           "a": "True. Each cycle participant holds a resource and requests another."
         },
         {
@@ -262,7 +262,7 @@ var FINAL_PRACTICE = {
         },
         {
           "n": 49,
-          "q": "T wo workers hold different mutexes and each waits for the other’s mutex. Explain the deadlock and a prevention policy.",
+          "q": "Two workers hold different mutexes and each waits for the other’s mutex. Explain the deadlock and a prevention policy.",
           "a": "Neither can proceed; impose a consistent global lock acquisition order to eliminate circular wait."
         },
         {
@@ -287,83 +287,83 @@ var FINAL_PRACTICE = {
       "qs": [
         {
           "n": 53,
-          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. T otal resources = (4, 4). Find Available and Need.",
-          "a": "Available = T otal − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
+          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. Total resources = (4, 4). Find Available and Need.",
+          "a": "Available = Total − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
         },
         {
           "n": 54,
-          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. T otal resources = (4, 4). Determine a safe sequence.",
+          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. Total resources = (4, 4). Determine a safe sequence.",
           "a": "Work starts (1, 1). P1 completes: Work=(2,3). P0 completes: Work=(4,3). P2 completes: Work=(4,4). Thus P1, P0, P2 is safe."
         },
         {
           "n": 55,
-          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. T otal resources = (4, 4). Can P2 receive (2,0) immediately?",
+          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. Total resources = (4, 4). Can P2 receive (2,0) immediately?",
           "a": "No. The request is within Need but exceeds Available in the first resource; P2 must wait."
         },
         {
           "n": 56,
-          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. T otal resources = (4, 4). Can P0 receive (1,1) immediately?",
-          "a": "No. T entatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
+          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. Total resources = (4, 4). Can P0 receive (1,1) immediately?",
+          "a": "No. Tentatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
         },
         {
           "n": 57,
-          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. T otal resources = (5, 4). Find Available and Need.",
-          "a": "Available = T otal − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
+          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. Total resources = (5, 4). Find Available and Need.",
+          "a": "Available = Total − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
         },
         {
           "n": 58,
-          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. T otal resources = (5, 4). Determine a safe sequence.",
+          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. Total resources = (5, 4). Determine a safe sequence.",
           "a": "Work starts (1, 1). P1 completes: Work=(2,3). P0 completes: Work=(5,3). P2 completes: Work=(5,4). Thus P1, P0, P2 is safe."
         },
         {
           "n": 59,
-          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. T otal resources = (5, 4). Can P2 receive (2,0) immediately?",
+          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. Total resources = (5, 4). Can P2 receive (2,0) immediately?",
           "a": "No. The request is within Need but exceeds Available in the first resource; P2 must wait."
         },
         {
           "n": 60,
-          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. T otal resources = (5, 4). Can P0 receive (1,1) immediately?",
-          "a": "No. T entatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
+          "q": "P0, P1, P2 have Allocation [(3, 0), (1, 2), (0, 1)] and Max [(5, 1), (1, 3), (3, 1)], respectively. Total resources = (5, 4). Can P0 receive (1,1) immediately?",
+          "a": "No. Tentatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
         },
         {
           "n": 61,
-          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. T otal resources = (6, 4). Find Available and Need.",
-          "a": "Available = T otal − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
+          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. Total resources = (6, 4). Find Available and Need.",
+          "a": "Available = Total − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
         },
         {
           "n": 62,
-          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. T otal resources = (6, 4). Determine a safe sequence.",
+          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. Total resources = (6, 4). Determine a safe sequence.",
           "a": "Work starts (1, 1). P1 completes: Work=(2,3). P0 completes: Work=(6,3). P2 completes: Work=(6,4). Thus P1, P0, P2 is safe."
         },
         {
           "n": 63,
-          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. T otal resources = (6, 4). Can P2 receive (2,0) immediately?",
+          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. Total resources = (6, 4). Can P2 receive (2,0) immediately?",
           "a": "No. The request is within Need but exceeds Available in the first resource; P2 must wait."
         },
         {
           "n": 64,
-          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. T otal resources = (6, 4). Can P0 receive (1,1) immediately?",
-          "a": "No. T entatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
+          "q": "P0, P1, P2 have Allocation [(4, 0), (1, 2), (0, 1)] and Max [(6, 1), (1, 3), (3, 1)], respectively. Total resources = (6, 4). Can P0 receive (1,1) immediately?",
+          "a": "No. Tentatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
         },
         {
           "n": 65,
-          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. T otal resources = (7, 4). Find Available and Need.",
-          "a": "Available = T otal − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
+          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. Total resources = (7, 4). Find Available and Need.",
+          "a": "Available = Total − column sums = (1, 1). Need = Max − Allocation = [(2, 1), (0, 1), (3, 0)]."
         },
         {
           "n": 66,
-          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. T otal resources = (7, 4). Determine a safe sequence.",
+          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. Total resources = (7, 4). Determine a safe sequence.",
           "a": "Work starts (1, 1). P1 completes: Work=(2,3). P0 completes: Work=(7,3). P2 completes: Work=(7,4). Thus P1, P0, P2 is safe."
         },
         {
           "n": 67,
-          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. T otal resources = (7, 4). Can P2 receive (2,0) immediately?",
+          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. Total resources = (7, 4). Can P2 receive (2,0) immediately?",
           "a": "No. The request is within Need but exceeds Available in the first resource; P2 must wait."
         },
         {
           "n": 68,
-          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. T otal resources = (7, 4). Can P0 receive (1,1) immediately?",
-          "a": "No. T entatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
+          "q": "P0, P1, P2 have Allocation [(5, 0), (1, 2), (0, 1)] and Max [(7, 1), (1, 3), (3, 1)], respectively. Total resources = (7, 4). Can P0 receive (1,1) immediately?",
+          "a": "No. Tentatively granting leaves Work=(0,0); P0 still needs (1,0), P1 needs (0,1), P2 needs (3,0). None can finish. Roll back the allocation."
         }
       ]
     },
@@ -437,7 +437,7 @@ var FINAL_PRACTICE = {
       "qs": [
         {
           "n": 81,
-          "q": "Which of the following describe a TLB? Select all that apply. Caches page translations; (b) Speeds address translation; (c) Compacts physical memory; (d) Prevents all page faults",
+          "q": "Which of the following describe a TLB? Select all that apply. (a) Caches page translations; (b) Speeds address translation; (c) Compacts physical memory; (d) Prevents all page faults",
           "a": "(a), (b). Neither compaction nor elimination of page faults is a TLB function."
         },
         {
@@ -603,7 +603,7 @@ var FINAL_PRACTICE = {
         {
           "n": 112,
           "q": "Why keep an audit trail?",
-          "a": "T o record security-relevant activity for accountability, diagnosis and detection."
+          "a": "To record security-relevant activity for accountability, diagnosis and detection."
         }
       ]
     },
@@ -643,7 +643,7 @@ var FINAL_PRACTICE = {
         {
           "n": 119,
           "q": "For toy RSA, p=5, q=11, e=3. Find N, phi and a suitable private exponent.",
-          "a": "N=55, phi=40; d=27 since 3×27=81≡1 mod 40. T oy values are educational, not secure."
+          "a": "N=55, phi=40; d=27 since 3×27=81≡1 mod 40. Toy values are educational, not secure."
         },
         {
           "n": 120,
@@ -853,7 +853,7 @@ var FINAL_PRACTICE = {
         {
           "n": 156,
           "q": "One thread receives network data while another processes it. Identify the parallelism.",
-          "a": "T ask (functional) parallelism."
+          "a": "Task (functional) parallelism."
         },
         {
           "n": 157,
@@ -899,13 +899,13 @@ var FINAL_PRACTICE = {
         {
           "n": 3,
           "pts": 1,
-          "q": "The statement “Hold-and-wait automatically implies circular wait” is: True; (b) False",
+          "q": "The statement “Hold-and-wait automatically implies circular wait” is: (a) True; (b) False",
           "a": "False. A process may wait for another that is not waiting."
         },
         {
           "n": 4,
           "pts": 1,
-          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. T otal resources = (4, 4). Can P2 receive (2,0) immediately?",
+          "q": "P0, P1, P2 have Allocation [(2, 0), (1, 2), (0, 1)] and Max [(4, 1), (1, 3), (3, 1)], respectively. Total resources = (4, 4). Can P2 receive (2,0) immediately?",
           "a": "No. The request is within Need but exceeds Available in the first resource; P2 must wait."
         },
         {
@@ -954,7 +954,7 @@ var FINAL_PRACTICE = {
           "n": 12,
           "pts": 8,
           "q": "Nonpreemptive SJF, no I/O or switching overhead. A arrives at 0 with burst 5, B arrives at 1 with burst 2, C arrives at 2 with burst 1. (3) Draw a Gantt chart. (3) Find waiting times. (2) Find average turnaround.",
-          "a": "A 0–5, C 5–6, B 6–8. (3) A=0, B=5, C=3. (2) T urnaround A=5, B=7, C=4; average=16/3 time units."
+          "a": "A 0–5, C 5–6, B 6–8. (3) A=0, B=5, C=3. (2) Turnaround A=5, B=7, C=4; average=16/3 time units."
         }
       ]
     },
@@ -966,7 +966,7 @@ var FINAL_PRACTICE = {
         {
           "n": 1,
           "pts": 1,
-          "q": "The statement “Mutual exclusion alone implies bounded waiting” is: True; (b) False",
+          "q": "The statement “Mutual exclusion alone implies bounded waiting” is: (a) True; (b) False",
           "a": "False. A lock may prevent simultaneous entry while allowing starvation."
         },
         {
@@ -978,7 +978,7 @@ var FINAL_PRACTICE = {
         {
           "n": 3,
           "pts": 1,
-          "q": "Which of the following are true of atomic variables? Select all that apply. Supported updates are indivisible; (b) Every sequence of operations on them is indivisible; (c) They can be built using CAS; (d) All ordinary C integers are atomic",
+          "q": "Which of the following are true of atomic variables? Select all that apply. (a) Supported updates are indivisible; (b) Every sequence of operations on them is indivisible; (c) They can be built using CAS; (d) All ordinary C integers are atomic",
           "a": "(a), (c). A sequence of atomic operations is not necessarily atomic, and ordinary C integers do not automatically provide atomic read-modify-write."
         },
         {
@@ -1033,7 +1033,7 @@ var FINAL_PRACTICE = {
           "n": 12,
           "pts": 8,
           "q": "Nonpreemptive SJF, no I/O or switching overhead. A arrives at 0 with burst 6, B arrives at 1 with burst 2, C arrives at 2 with burst 1. (3) Draw a Gantt chart. (3) Find waiting times. (2) Find average turnaround.",
-          "a": "A 0–6, C 6–7, B 7–9. (3) A=0, B=6, C=4. (2) T urnaround A=6, B=8, C=5; average=19/3 time units."
+          "a": "A 0–6, C 6–7, B 7–9. (3) A=0, B=6, C=4. (2) Turnaround A=6, B=8, C=5; average=19/3 time units."
         }
       ]
     },
@@ -1088,7 +1088,7 @@ var FINAL_PRACTICE = {
           "n": 8,
           "pts": 1,
           "q": "One thread receives network data while another processes it. Identify the parallelism.",
-          "a": "T ask (functional) parallelism."
+          "a": "Task (functional) parallelism."
         },
         {
           "n": 9,
@@ -1112,7 +1112,7 @@ var FINAL_PRACTICE = {
           "n": 12,
           "pts": 8,
           "q": "Nonpreemptive SJF, no I/O or switching overhead. A arrives at 0 with burst 7, B arrives at 1 with burst 2, C arrives at 2 with burst 1. (3) Draw a Gantt chart. (3) Find waiting times. (2) Find average turnaround.",
-          "a": "A 0–7, C 7–8, B 8–10. (3) A=0, B=7, C=5. (2) T urnaround A=7, B=9, C=6; average=22/3 time units."
+          "a": "A 0–7, C 7–8, B 8–10. (3) A=0, B=7, C=5. (2) Turnaround A=7, B=9, C=6; average=22/3 time units."
         }
       ]
     }
