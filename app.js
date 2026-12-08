@@ -479,19 +479,15 @@ function midSubmit() {
 const FG = typeof FINAL_GUIDE !== "undefined" ? FINAL_GUIDE : [];
 const FP = typeof FINAL_PRACTICE !== "undefined" ? FINAL_PRACTICE : null;
 const FTH = () =>
-  FG.length || FP
-    ? "<h2>Final Exam — Study Guide &amp; Practice</h2>" +
-      "<p>Study Guide (Lectures 14B–22 + Rapid Review) · 160 Topic Questions · 3 Mock Exams (40 pts each)</p>" +
-      "<p>" +
-      (FG.length
-        ? '<button onclick="openFinalGuide()">Open Study Guide</button> '
-        : "") +
-      (FP
-        ? '<button onclick="openFinalPractice(\'topics\')">Topic Bank (160)</button> ' +
-          '<button onclick="openFinalPractice(\'mocks\')">Mock Exams (1–3)</button>'
-        : "") +
-      "</p>"
-    : "";
+  "<h2>Final Exam — Trap Spotting &amp; Practice</h2>" +
+    "<p>Rapid Spot-the-Trap game · 160 Topic Questions · 3 Mock Exams (40 pts each)</p>" +
+    "<p>" +
+    '<button onclick="openTrapGame()">Spot-the-Trap Game</button> ' +
+    (FP
+      ? '<button onclick="openFinalPractice(\'topics\')">Topic Bank (160)</button> ' +
+        '<button onclick="openFinalPractice(\'mocks\')">Mock Exams (1–3)</button>'
+      : "") +
+    "</p>";
 function home() {
   app.innerHTML =
     "<h1>Study Guide</h1>" +
@@ -607,84 +603,236 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-function openFinalGuide() {
-  let selectedId = "all";
-  let query = "";
-  const collapsed = {};
+const TRAP_CARDS = [
+  {
+    topic: "Sync",
+    claim: "A single-core CPU with no simultaneous threads cannot have a race condition.",
+    isTrap: true,
+    catchMsg: "Trap! Context switches can interleave loads and stores on a single core."
+  },
+  {
+    topic: "Sync",
+    claim: "Mutual exclusion alone guarantees bounded waiting.",
+    isTrap: true,
+    catchMsg: "Trap! A lock can block simultaneous entry while still letting one thread starve."
+  },
+  {
+    topic: "Peterson",
+    claim: "In strict alternation, if P1 never enters its CS and turn=1, P0 can still enter immediately.",
+    isTrap: true,
+    catchMsg: "Trap! Progress fails because P0 waits for an uninterested P1 to flip turn."
+  },
+  {
+    topic: "Peterson",
+    claim: "Under sequential consistency, Peterson's algorithm satisfies mutual exclusion, progress, and bounded waiting.",
+    isTrap: false,
+    catchMsg: "Fact! Turn resolves contention and a waiting process is overtaken at most once per cycle."
+  },
+  {
+    topic: "Hardware",
+    claim: "A basic test-and-set or CAS spinlock guarantees bounded waiting.",
+    isTrap: true,
+    catchMsg: "Trap! Mutual exclusion and progress hold, but repeated contention can starve a thread."
+  },
+  {
+    topic: "Hardware",
+    claim: "Making two separate atomic operations each indivisible makes the pair as a whole atomic.",
+    isTrap: true,
+    catchMsg: "Trap! Another thread can interleave between the two separate atomic steps."
+  },
+  {
+    topic: "Deadlock",
+    claim: "Hold-and-wait automatically implies a circular wait.",
+    isTrap: true,
+    catchMsg: "Trap! A process can hold a resource and wait for a non-waiting process without a cycle."
+  },
+  {
+    topic: "Deadlock",
+    claim: "A cycle in a resource-allocation graph with multiple instances per resource always means deadlock.",
+    isTrap: true,
+    catchMsg: "Trap! Another process may release a free instance and break the wait chain."
+  },
+  {
+    topic: "Deadlock",
+    claim: "In the standard resource-allocation graph model, no cycle means no deadlock.",
+    isTrap: false,
+    catchMsg: "Fact! Without a cycle there is no circular waiting chain."
+  },
+  {
+    topic: "Banker",
+    claim: "An unsafe state is already deadlocked.",
+    isTrap: true,
+    catchMsg: "Trap! Unsafe just means no guaranteed safe sequence exists right now; deadlock may be avoided."
+  },
+  {
+    topic: "Banker",
+    claim: "In the safety algorithm, simulating process i finishing adds Allocation[i] to Work.",
+    isTrap: false,
+    catchMsg: "Fact! After borrowing up to Need[i] and finishing, process i releases everything it held (Allocation[i])."
+  },
+  {
+    topic: "Memory",
+    claim: "Paging eliminates external fragmentation of physical frames.",
+    isTrap: false,
+    catchMsg: "Fact! Any free frame fits any page, though internal fragmentation can occur in the last page."
+  },
+  {
+    topic: "Memory",
+    claim: "In segmentation, an offset equal to limit[s] is valid.",
+    isTrap: true,
+    catchMsg: "Trap! Valid offsets are 0 through limit[s] - 1."
+  },
+  {
+    topic: "Paging",
+    claim: "Every TLB miss causes a page fault.",
+    isTrap: true,
+    catchMsg: "Trap! A TLB miss can hit a valid resident entry in the page table without a page fault."
+  },
+  {
+    topic: "Paging",
+    claim: "A dirty bit means the page has been modified since being loaded into memory.",
+    isTrap: false,
+    catchMsg: "Fact! Dirty pages generally need write-back to backing store before frame reuse."
+  },
+  {
+    topic: "Security",
+    claim: "A worm needs a host program to attach to and replicate.",
+    isTrap: true,
+    catchMsg: "Trap! That describes a virus; a worm is standalone and spreads across systems on its own."
+  },
+  {
+    topic: "Security",
+    claim: "Nonexecutable memory pages stop all buffer overflows.",
+    isTrap: true,
+    catchMsg: "Trap! They block executing shellcode on data pages, not memory corruption itself."
+  },
+  {
+    topic: "Protection",
+    claim: "In x86 rings, ring 3 is more privileged than ring 0.",
+    isTrap: true,
+    catchMsg: "Trap! Ring 0 is highest privilege (kernel); ring 3 is user mode."
+  },
+  {
+    topic: "Protection",
+    claim: "An ACL stores permissions per object (column), while a capability list stores rights per domain (row).",
+    isTrap: false,
+    catchMsg: "Fact! ACL = object-centric; capability list = subject/domain-centric."
+  },
+  {
+    topic: "Protection",
+    claim: "In MAC, a file owner can freely grant arbitrary access to anyone.",
+    isTrap: true,
+    catchMsg: "Trap! That is DAC; MAC enforces central label-based policy that owners cannot override."
+  },
+  {
+    topic: "Crypto",
+    claim: "Asymmetric encryption is normally preferred over symmetric encryption for bulk data.",
+    isTrap: true,
+    catchMsg: "Trap! Public-key math is much slower, so bulk data usually uses symmetric keys."
+  },
+  {
+    topic: "Crypto",
+    claim: "An unkeyed hash sent in the clear proves who sent a message.",
+    isTrap: true,
+    catchMsg: "Trap! Anyone can recompute an unkeyed hash; use a keyed MAC or digital signature for authenticity."
+  }
+];
 
-  function renderGuide() {
-    const intro = (FG[0] && FG[0].body) || "";
-    const matches = FG.filter((ch) => {
-      if (ch.id === "intro") return false;
-      if (selectedId !== "all" && ch.id !== selectedId) return false;
-      if (!query) return true;
-      return (
-        ch.title.toLowerCase().includes(query) ||
-        ch.body.toLowerCase().includes(query)
-      );
-    });
+function openTrapGame() {
+  let deck = shuffle(TRAP_CARDS);
+  let idx = 0;
+  let score = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let picked = null;
+
+  function renderTrap() {
+    const cur = deck[idx];
+    const done = idx >= deck.length;
+
+    if (done) {
+      app.innerHTML =
+        '<button onclick="home()">Home</button> ' +
+        '<button id="tgRestart">Play Again</button>' +
+        "<h2>Spot-the-Trap — Run Complete!</h2>" +
+        `<p class="score">Score: ${score} / ${deck.length} · Best Streak: ${bestStreak}</p>` +
+        '<div class="q"><p>Want full multi-step questions next? Jump into the Topic Bank or a Mock Exam.</p>' +
+        (FP
+          ? '<p><button onclick="openFinalPractice(\'topics\')">Topic Bank (160)</button> <button onclick="openFinalPractice(\'mocks\')">Mock Exams (1–3)</button></p>'
+          : "") +
+        "</div>";
+      document.getElementById("tgRestart").onclick = () => {
+        deck = shuffle(TRAP_CARDS);
+        idx = 0;
+        score = 0;
+        streak = 0;
+        bestStreak = 0;
+        picked = null;
+        renderTrap();
+      };
+      return;
+    }
+
+    const answered = picked !== null;
+    const isCorrect = answered && picked === cur.isTrap;
 
     app.innerHTML =
-      '<button onclick="home()">Home</button>' +
-      "<h2>CSCI 34000 — Final Exam Study Guide</h2>" +
-      `<p>${esc(intro).replace(/\n/g, "<br>")}</p>` +
-      '<div class="q">' +
-      '<p><select id="fgSec">' +
-      '<option value="all">All Sections</option>' +
-      FG.filter((ch) => ch.id !== "intro")
-        .map(
-          (ch) =>
-            `<option value="${esc(ch.id)}"${ch.id === selectedId ? " selected" : ""}>${esc(ch.title)}</option>`,
-        )
-        .join("") +
-      "</select></p>" +
-      `<p><input type="text" id="fgSearch" value="${esc(query)}" placeholder="Filter by keyword (e.g., Peterson, Banker, TLB, MAC, RSA)..." style="width:100%;box-sizing:border-box"></p>` +
-      "</div>" +
-      (matches.length
-        ? matches
-            .map((ch) => {
-              const closed = !!collapsed[ch.id];
-              const bodyHtml = closed
-                ? ""
-                : ch.body
-                    .split(/\n{2,}/)
-                    .map((b) => b.trim())
-                    .filter(Boolean)
-                    .map((b) => `<p>${esc(b).replace(/\n/g, "<br>")}</p>`)
-                    .join("");
-              return (
-                `<div class="q">` +
-                `<div class="row"><b>${esc(ch.title)}</b><button data-tog="${esc(ch.id)}">${closed ? "Expand" : "Collapse"}</button></div>` +
-                bodyHtml +
-                `</div>`
-              );
-            })
-            .join("")
-        : '<div class="q">No study guide sections match that filter.</div>');
+      '<button onclick="home()">Home</button> ' +
+      '<button id="tgShuffle">Reshuffle Deck</button>' +
+      "<h2>Spot-the-Trap</h2>" +
+      `<p class="score">Card ${idx + 1} / ${deck.length} · Score: ${score} · Streak: ${streak}</p>` +
+      `<div class="q ${answered ? (isCorrect ? "good" : "bad") : ""}">` +
+      `<p><small><b>${esc(cur.topic)}</b></small></p>` +
+      `<p style="font-size:1.08em"><b>"${esc(cur.claim)}"</b></p>` +
+      (!answered
+        ? '<p><button id="tgFact">Fact (True)</button> <button id="tgTrap">Trap (False / Catch)</button></p>'
+        : `<p><b>${isCorrect ? "Nice catch!" : "Watch out!"}</b> ${esc(cur.catchMsg)}</p>` +
+          `<p><button id="tgNext">${idx + 1 === deck.length ? "See Summary" : "Next Card"}</button></p>`) +
+      "</div>";
 
-    document.getElementById("fgSec").onchange = (e) => {
-      selectedId = e.target.value;
-      renderGuide();
-    };
-    const searchEl = document.getElementById("fgSearch");
-    searchEl.oninput = (e) => {
-      query = e.target.value.trim().toLowerCase();
-      const pos = e.target.selectionStart;
-      renderGuide();
-      const next = document.getElementById("fgSearch");
-      next.focus();
-      next.setSelectionRange(pos, pos);
-    };
-    document.querySelectorAll("[data-tog]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.getAttribute("data-tog");
-        collapsed[id] = !collapsed[id];
-        renderGuide();
+    if (!answered) {
+      document.getElementById("tgFact").onclick = () => {
+        picked = false;
+        if (!cur.isTrap) {
+          score += 1;
+          streak += 1;
+          if (streak > bestStreak) bestStreak = streak;
+        } else {
+          streak = 0;
+        }
+        renderTrap();
       };
-    });
+      document.getElementById("tgTrap").onclick = () => {
+        picked = true;
+        if (cur.isTrap) {
+          score += 1;
+          streak += 1;
+          if (streak > bestStreak) bestStreak = streak;
+        } else {
+          streak = 0;
+        }
+        renderTrap();
+      };
+    } else {
+      document.getElementById("tgNext").onclick = () => {
+        idx += 1;
+        picked = null;
+        renderTrap();
+      };
+    }
+
+    document.getElementById("tgShuffle").onclick = () => {
+      deck = shuffle(TRAP_CARDS);
+      idx = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      picked = null;
+      renderTrap();
+    };
   }
 
-  renderGuide();
+  renderTrap();
   scrollTo(0, 0);
 }
 
@@ -698,6 +846,7 @@ function openFinalPractice(initialMode) {
   function renderPractice() {
     let navHtml =
       '<button onclick="home()">Home</button> ' +
+      '<button onclick="openTrapGame()">Spot-the-Trap</button> ' +
       `<button id="fpTopics"${mode === "topics" ? ' style="font-weight:bold"' : ""}>Topic Bank (160)</button> ` +
       `<button id="fpMocks"${mode === "mocks" ? ' style="font-weight:bold"' : ""}>Mock Exams (1–3)</button> ` +
       '<button id="fpReset">Reset Reveals &amp; Score</button>' +
