@@ -1,4 +1,4 @@
-// Generated from CSCI340_Final_Practice.pdf (cleanly wrapped & proofread)
+// Generated from CSCI340_Final_Practice.pdf + Lecture 21 & Lecture 23 slides
 var FINAL_PRACTICE = {
   "intro": "160 topic-bank items (120 new, 40 old) plus three 40-point mock exams. Each mock has 30\npoints of new material and 10 of old material. Mock conceptual items deliberately revisit\nselected bank items; applied problems use new values. The old portion is based on Quizzes\n1–5, Exam 1 and HW2–4; older lecture decks and HW1 were not supplied. New topics use\nLectures 14B–22, Quizzes 6–8 and HW4–5. Questions are original adaptations; marked\nstudent answers are not treated as an answer key. Use binary memory units (KiB, MiB, GiB).\nAssume textbook sequential consistency for synchronization unless specified. For numerical\nexercises, show intermediate work. Answers are in a separate section; use each link and\nthen return.",
   "topics": [
@@ -604,6 +604,41 @@ var FINAL_PRACTICE = {
           "n": 112,
           "q": "Why keep an audit trail?",
           "a": "To record security-relevant activity for accountability, diagnosis and detection."
+        },
+        {
+          "q": "In modern protection ring extensions, which privilege levels sit below ring 0 or isolate keys/hypervisors? Name at least two.",
+          "a": "Ring -1 for hypervisors, Ring -2 for System Management Mode (SMM), Ring -3 for Intel ME / AMD PSP, or ARM TrustZone / EL2 (hypervisor) and EL3 (secure monitor) accessed via SMC/HVC.",
+          "n": 113
+        },
+        {
+          "q": "How does Android implement per-application protection domains at install time?",
+          "a": "installd assigns a distinct UID and GID with a private /data/data/<appname> directory, uses GIDs like AID_INET (3003) to gate resources such as sockets, and supports isolated UIDs with minimal RPC access.",
+          "n": 114
+        },
+        {
+          "q": "In an access matrix, distinguish the special rights copy (*), owner, control, and transfer.",
+          "a": "Copy (*) allows copying an access right to another cell in the same column; owner lets a domain add/remove rights in an object's column; control lets Di modify Dj's domain rights; transfer allows switching from Di to Dj.",
+          "n": 115
+        },
+        {
+          "q": "Contrast Discretionary Access Control (DAC) and Mandatory Access Control (MAC).",
+          "a": "DAC relies on owner/admin discretion (such as UNIX permissions or ACLs), whereas MAC assigns labels to subjects and objects and enforces centrally defined policy that even root cannot bypass.",
+          "n": 116
+        },
+        {
+          "q": "How do POSIX.1e / Linux capabilities refine traditional root privileges?",
+          "a": "They divide root powers into granular capability bits (such as CAP_NET_RAW, CAP_CHOWN, CAP_SETUID, CAP_KILL, CAP_NET_ADMIN) across permitted, effective, and inheritable sets.",
+          "n": 117
+        },
+        {
+          "q": "Distinguish System Integrity Protection (SIP), SECCOMP-BPF, sandboxing, and code signing.",
+          "a": "SIP restricts system files/extensions even for root; SECCOMP-BPF filters system calls (and arguments); sandboxing restricts a process early to a limited resource set; code signing verifies executable integrity and provenance via cryptographic signatures.",
+          "n": 118
+        },
+        {
+          "q": "How does Java protection use protection domains and stack inspection (including doPrivileged)?",
+          "a": "Loaded classes receive a protection domain specifying allowed operations; stack inspection checks caller permissions along the call stack unless a trusted frame uses doPrivileged to assert required permissions.",
+          "n": 119
         }
       ]
     },
@@ -611,44 +646,84 @@ var FINAL_PRACTICE = {
       "title": "Cryptography",
       "qs": [
         {
-          "n": 113,
+          "n": 120,
           "q": "Compare symmetric and asymmetric encryption.",
           "a": "Symmetric uses a shared secret key; asymmetric uses a related public/private pair."
         },
         {
-          "n": 114,
+          "n": 121,
           "q": "Which key encrypts a confidential message for Bob in public-key encryption?",
           "a": "Bob’s public key; Bob decrypts with his private key."
         },
         {
-          "n": 115,
+          "n": 122,
           "q": "Why is asymmetric encryption generally not used for bulk data?",
           "a": "It is computationally more expensive; symmetric encryption is typically used for bulk data."
         },
         {
-          "n": 116,
+          "n": 123,
           "q": "What are the AES key sizes and block size from the lecture?",
           "a": "128, 192 or 256-bit keys; 128-bit blocks."
         },
         {
-          "n": 117,
+          "n": 124,
           "q": "Which statements are true? Select all that apply. (a) A hash is designed to be one-way; (b) An unkeyed hash alone authenticates a sender; (c) A MAC can authenticate a digest; (d) A hash encrypts the original message.",
           "a": "(a), (c). An attacker may recompute an unkeyed digest, and hashing is not encryption."
         },
         {
-          "n": 118,
+          "n": 125,
           "q": "Distinguish a MAC and a digital signature.",
           "a": "A MAC uses shared secret material; a signature is generated with the signer’s private key and verified with the public key."
         },
         {
-          "n": 119,
+          "n": 126,
           "q": "For toy RSA, p=5, q=11, e=3. Find N, phi and a suitable private exponent.",
           "a": "N=55, phi=40; d=27 since 3×27=81≡1 mod 40. Toy values are educational, not secure."
         },
         {
-          "n": 120,
+          "n": 127,
           "q": "For toy RSA with public key (3,55), encrypt m=7.",
           "a": "7^3 mod 55=343 mod 55=13."
+        }
+      ]
+    },
+    {
+      "title": "Virtual machines",
+      "qs": [
+        {
+          "q": "Compare Type 0, Type 1, and Type 2 hypervisors.",
+          "a": "Type 0 runs in firmware with dedicated hardware (e.g., IBM LPARs, Oracle LDOMs); Type 1 runs natively or as an OS/VMM layer managing VMs directly (e.g., ESXi, Xen, KVM, Hyper-V); Type 2 runs as an application process on a host OS (e.g., VirtualBox, VMware Workstation).",
+          "n": 128
+        },
+        {
+          "q": "Define live migration, templating, snapshotting, and VM sprawl.",
+          "a": "Live migration moves a running VM between hosts without interrupting access; templating creates reusable VM images; snapshotting saves/restores VM state; VM sprawl is unmonitored growth of VMs as creation/deletion becomes easy.",
+          "n": 129
+        },
+        {
+          "q": "Why did early x86 CPUs (such as with popf) challenge pure trap-and-emulate, and how does binary translation address it?",
+          "a": "Some instructions change behavior silently depending on privilege level instead of trapping; binary translation dynamically rewrites/caches special guest kernel instructions while running non-special and user-mode code natively.",
+          "n": 130
+        },
+        {
+          "q": "Explain how Nested Page Tables (NPTs) work and a performance trade-off they introduce.",
+          "a": "NPTs translate guest physical addresses to host physical addresses alongside guest virtual-to-guest-physical tables, enabling guest page-table control at the cost of multi-level walks and potentially more TLB misses.",
+          "n": 131
+        },
+        {
+          "q": "How do Intel VT-x / AMD-V hardware virtualization extensions improve VMM design?",
+          "a": "They introduce host and guest modes and hardware VCPU/MMU/I-O support so guests execute natively in guest mode while privileged operations or virtualized device accesses trap cleanly to the VMM.",
+          "n": 132
+        },
+        {
+          "q": "How does Xen paravirtualization optimize I/O and memory management on older hardware?",
+          "a": "It uses shared-memory circular descriptor buffers between guest and VMM for I/O and keeps guest page tables read-only with hypercalls for updates.",
+          "n": 133
+        },
+        {
+          "q": "Distinguish virtualization, emulation, programming-environment VMs, and application containment.",
+          "a": "Virtualization abstracts same-ISA hardware; emulation translates instructions across different CPU architectures; programming-environment VMs (like JVM/.NET) run bytecode/managed code; application containment (like Zones/Jails) isolates apps on a single shared host kernel.",
+          "n": 134
         }
       ]
     },
@@ -656,42 +731,42 @@ var FINAL_PRACTICE = {
       "title": "Old: fundamentals",
       "qs": [
         {
-          "n": 121,
+          "n": 135,
           "q": "Arrange magnetic disk, SRAM, registers and DRAM in increasing speed.",
           "a": "Magnetic disk, DRAM, SRAM, registers."
         },
         {
-          "n": 122,
+          "n": 136,
           "q": "How do speed and cost per bit generally change farther from the CPU in the memory hierarchy?",
           "a": "They decrease; capacity generally increases."
         },
         {
-          "n": 123,
+          "n": 137,
           "q": "What does a bootstrap loader do in a dual-boot system?",
           "a": "It selects or lets the user select a boot target and loads the chosen OS kernel from storage."
         },
         {
-          "n": 124,
+          "n": 138,
           "q": "What does a hypervisor host?",
           "a": "Virtual machines running guest operating systems."
         },
         {
-          "n": 125,
+          "n": 139,
           "q": "Name two benefits and one drawback of a microkernel.",
           "a": "Modularity and isolation; additional IPC overhead can reduce performance."
         },
         {
-          "n": 126,
+          "n": 140,
           "q": "What is elasticity in cloud computing?",
           "a": "Adjusting allocated resources to match changing demand."
         },
         {
-          "n": 127,
+          "n": 141,
           "q": "All functions in a programming-language library are system-call wrappers. (a) True; (b) False",
           "a": "False. Some functions perform computation without a system call."
         },
         {
-          "n": 128,
+          "n": 142,
           "q": "What distinguishes SIMD and MIMD?",
           "a": "SIMD uses one instruction stream over multiple data elements; MIMD uses multiple instruction streams over multiple data streams."
         }
@@ -701,42 +776,42 @@ var FINAL_PRACTICE = {
       "title": "Old: I/O and architecture",
       "qs": [
         {
-          "n": 129,
+          "n": 143,
           "q": "What advantage does interrupt-driven I/O have over continuous polling?",
           "a": "CPU can do other work while the device is busy, improving utilization."
         },
         {
-          "n": 130,
+          "n": 144,
           "q": "What is the role of a DMA controller?",
           "a": "Transfer blocks between device and memory without CPU copying every unit."
         },
         {
-          "n": 131,
+          "n": 145,
           "q": "What information does the CPU normally supply for a DMA transfer?",
           "a": "Memory address, device/channel, direction and transfer size; implementation details vary."
         },
         {
-          "n": 132,
+          "n": 146,
           "q": "What is cycle stealing in DMA?",
           "a": "DMA obtains bus access for a transfer cycle, temporarily delaying CPU memory access."
         },
         {
-          "n": 133,
+          "n": 147,
           "q": "When is a normal hardware interrupt serviced relative to instruction execution in the textbook model?",
           "a": "At an instruction boundary, after the current instruction completes, subject to masking and priority."
         },
         {
-          "n": 134,
+          "n": 148,
           "q": "Explain one advantage and two disadvantages of daisy-chain arbitration.",
           "a": "Simple hardware; fixed priority can be unfair and propagation delay can slow grants."
         },
         {
-          "n": 135,
+          "n": 149,
           "q": "What advantage does centralized parallel arbitration have over daisy chaining?",
           "a": "Parallel requests support faster and more flexible priority decisions, at greater hardware cost."
         },
         {
-          "n": 136,
+          "n": 150,
           "q": "Give two disadvantages of distributed-memory multiprocessors.",
           "a": "Communication overhead for nonlocal data and greater programming complexity for distributing and coordinating data."
         }
@@ -746,42 +821,42 @@ var FINAL_PRACTICE = {
       "title": "Old: processes",
       "qs": [
         {
-          "n": 137,
+          "n": 151,
           "q": "What information is stored in a PCB?",
           "a": "State, PID, registers, program counter, scheduling and memory-management information."
         },
         {
-          "n": 138,
+          "n": 152,
           "q": "Distinguish the PCB from a process memory image.",
           "a": "PCB tracks execution and management state; the image contains code, data, heap and stack."
         },
         {
-          "n": 139,
+          "n": 153,
           "q": "Where are dynamically allocated objects typically stored?",
           "a": "Heap."
         },
         {
-          "n": 140,
+          "n": 154,
           "q": "Where are return addresses and ordinary automatic local variables typically stored?",
           "a": "Stack (or registers depending on implementation)."
         },
         {
-          "n": 141,
+          "n": 155,
           "q": "A parent terminates before its living child. What is the child called?",
           "a": "An orphan process, typically reparented by the OS."
         },
         {
-          "n": 142,
+          "n": 156,
           "q": "What is the difference between an orphan and a zombie?",
           "a": "An orphan is a living child whose parent terminated; a zombie has terminated but its status has not been collected."
         },
         {
-          "n": 143,
+          "n": 157,
           "q": "What does a successful fork return to the parent and child?",
           "a": "Child PID to the parent; zero to the child."
         },
         {
-          "n": 144,
+          "n": 158,
           "q": "Assume all forks succeed: fork(); if (fork()==0) fork(); How many processes exist including the original?",
           "a": "First fork yields 2; second yields 4; the two children of the second fork each create one more."
         }
@@ -791,42 +866,42 @@ var FINAL_PRACTICE = {
       "title": "Old: scheduling",
       "qs": [
         {
-          "n": 145,
+          "n": 159,
           "q": "What are the goals of CPU scheduling regarding utilization, throughput and waiting time?",
           "a": "Maximize utilization and throughput; minimize waiting time, among other objectives."
         },
         {
-          "n": 146,
+          "n": 160,
           "q": "A job arrives at 4, first runs at 7, finishes at 16, and requires 5 CPU units with no I/O waits. Find response, turnaround and waiting.",
           "a": "Response 3; turnaround 12; waiting 7."
         },
         {
-          "n": 147,
+          "n": 161,
           "q": "Three jobs A(0,5), B(1,2), C(2,1) give arrival and burst. Draw FCFS schedule and find average waiting.",
           "a": "A 0–5, B 5–7, C 7–8. Waits 0,4,5; average 3."
         },
         {
-          "n": 148,
+          "n": 162,
           "q": "Use nonpreemptive SJF for A(0,5), B(1,2), C(2,1). Find average waiting.",
           "a": "A 0–5, C 5–6, B 6–8. Waits A=0,B=5,C=3; average 8/3."
         },
         {
-          "n": 149,
+          "n": 163,
           "q": "Use SRTF for A(0,5), B(1,2), C(2,1); ties keep running job. Find schedule.",
           "a": "A 0–1, B 1–3, C 3–4, A 4–8. Remaining times tie at t=2, so B continues."
         },
         {
-          "n": 150,
+          "n": 164,
           "q": "Why does aging reduce starvation?",
           "a": "Waiting jobs gain priority until they can compete for service."
         },
         {
-          "n": 151,
+          "n": 165,
           "q": "What does medium-term scheduling control?",
           "a": "Which processes are resident in main memory, often using swapping to adjust multiprogramming."
         },
         {
-          "n": 152,
+          "n": 166,
           "q": "What happens to Round Robin as its time quantum becomes very large?",
           "a": "It approaches FCFS because jobs finish their bursts before the quantum expires."
         }
@@ -836,42 +911,42 @@ var FINAL_PRACTICE = {
       "title": "Old: threads and parallelism",
       "qs": [
         {
-          "n": 153,
+          "n": 167,
           "q": "Which items are unique to a thread? Select all that apply. (a) Stack; (b) Registers; (c) Heap; (d) Thread ID; (e) Global data.",
           "a": "(a), (b), (d). Heap and global data are shared among threads in a process."
         },
         {
-          "n": 154,
+          "n": 168,
           "q": "Can a concurrent program run on a single core?",
           "a": "Yes, by interleaving tasks; parallel execution requires simultaneous execution resources."
         },
         {
-          "n": 155,
+          "n": 169,
           "q": "A program applies the same filter independently to 100 photos. Identify the parallelism.",
           "a": "Data parallelism."
         },
         {
-          "n": 156,
+          "n": 170,
           "q": "One thread receives network data while another processes it. Identify the parallelism.",
           "a": "Task (functional) parallelism."
         },
         {
-          "n": 157,
+          "n": 171,
           "q": "Why can many-to-one threading underutilize multiple cores?",
           "a": "Only one kernel thread represents the user threads, limiting simultaneous execution."
         },
         {
-          "n": 158,
+          "n": 172,
           "q": "A many-to-many program has 12 user threads, 3 kernel threads and 8 cores. Maximum simultaneous execution?",
           "a": "3 threads of that program, limited by its kernel threads."
         },
         {
-          "n": 159,
+          "n": 173,
           "q": "A program is 20% sequential. Calculate speedup on 4 processors and upper bound.",
           "a": "1/(0.2+0.8/4)=2.5; upper bound 5."
         },
         {
-          "n": 160,
+          "n": 174,
           "q": "A program is 10% sequential. How many processors are needed for at least 5× ideal speedup?",
           "a": "1/(0.1+0.9/N)≥5 means N≥9; minimum 9."
         }
